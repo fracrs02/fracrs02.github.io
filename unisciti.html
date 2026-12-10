@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>D20 Companion – Invito alla campagna</title>
+<style>
+  :root { --bg: #f4efe4; --card: #fbf8f1; --fg: #2a2219; --muted: #6b5f50; --accent: #6b4e16; --gold: #a07a2c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17140f; --card: #221d16; --fg: #efe6d6; --muted: #b9ab95; --accent: #e2b866; --gold: #e2b866; } }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, sans-serif; margin: 0; padding: 32px 16px 64px; }
+  main { max-width: 480px; margin: 0 auto; background: var(--card); border-radius: 24px; padding: 28px 24px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  h1 { font: 600 1.6em/1.2 Georgia, serif; margin: 0 0 .4em; }
+  .code { font: 700 2.4em/1 ui-monospace, monospace; letter-spacing: .12em; color: var(--gold); text-align: center; margin: .6em 0; }
+  .btn { display: block; text-align: center; text-decoration: none; background: var(--accent); color: var(--card); font-weight: 600;
+         padding: 16px; border-radius: 999px; margin: 18px 0 10px; }
+  .btn.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .muted { color: var(--muted); font-size: .92em; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sei invitato a una campagna</h1>
+  <p id="intro">Il tuo Master ti ha invitato a giocare con <b>D20 Companion</b>: la tua scheda sarà al suo tavolo, aggiornata in tempo reale.</p>
+  <div class="code" id="code">——————</div>
+
+  <div id="android">
+    <a class="btn" id="open" href="#">Apri in D20 Companion</a>
+    <a class="btn alt" id="store" href="https://play.google.com/store/apps/details?id=com.d20companion.myapp">Scarica l'app gratis</a>
+    <p class="muted">Se l'app non si apre: installala, aprila, crea o scegli il tuo personaggio e dalla scheda tocca
+      menu ⋮ → «Unisciti a una campagna», poi scrivi il codice qui sopra.</p>
+  </div>
+  <div id="other" class="hide">
+    <p class="muted">D20 Companion è disponibile per Android. Apri questo link dal telefono Android, oppure nell'app
+      vai sulla tua scheda → menu ⋮ → «Unisciti a una campagna» e scrivi il codice qui sopra.</p>
+  </div>
+  <p id="bad" class="hide">Questo link non contiene un codice valido: chiedi al Master di mandarti di nuovo l'invito.</p>
+</main>
+<script>
+  var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  var ok = /^[A-Z0-9]{6}$/.test(code);
+  if (!ok) {
+    document.getElementById('code').classList.add('hide');
+    document.getElementById('android').classList.add('hide');
+    document.getElementById('bad').classList.remove('hide');
+  } else {
+    document.getElementById('code').textContent = code;
+    var store = 'https://play.google.com/store/apps/details?id=com.d20companion.myapp';
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      // Opens the app if installed, otherwise the Play Store page.
+      document.getElementById('open').href = 'intent://unisciti/' + code +
+        '#Intent;scheme=d20companion;package=com.d20companion.myapp;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    } else {
+      document.getElementById('android').classList.add('hide');
+      document.getElementById('other').classList.remove('hide');
+    }
+  }
+</script>
+</body>
+</html>
